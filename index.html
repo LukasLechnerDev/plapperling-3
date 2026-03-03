@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plapperling – Logopädische Praxis für Kinder | Daniela Schmotz</title>
+  <meta name="description" content="Logopädische Praxis Plapperling von Daniela Schmotz in Karlstetten. Spielerische Logopädie für Kinder in liebevoller, naturnaher Atmosphäre.">
+
+  <!-- Google Fonts: Baloo 2 (display) + Nunito (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800;900&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      /* Logo-Farben: Türkis, Gelb, Lila */
+      --green-deep:    #0A5254;   /* dunkles Türkis (dunkle Sektionen) */
+      --green-mid:     #1AACAD;   /* Logo-Türkis */
+      --green-light:   #D6F0F0;   /* helles Türkis (Hintergründe) */
+      --coral:         #F5C11A;   /* Logo-Gelb (CTA-Buttons) */
+      --coral-light:   #FEF7DC;   /* helles Gelb */
+      --amber:         #8B4CBB;   /* Logo-Lila (Akzent) */
+      --amber-light:   #F0E8F8;   /* helles Lila */
+      --cream:         #FAFAF7;
+      --cream-dark:    #F2F0EC;
+      --bark:          #0C2020;   /* sehr dunkles Türkis-Schwarz */
+      --text:          #152828;
+      --text-muted:    #4A6B6B;
+      --white:         #FFFFFF;
+
+      --font-display:  'Baloo 2', cursive;
+      --font-body:     'Nunito', sans-serif;
+
+      --radius-sm:     10px;
+      --radius-md:     18px;
+      --radius-lg:     32px;
+      --radius-full:   999px;
+
+      --shadow-sm:     0 2px 12px rgba(12, 32, 32, 0.09);
+      --shadow-md:     0 6px 28px rgba(12, 32, 32, 0.13);
+      --shadow-lg:     0 12px 48px rgba(12, 32, 32, 0.18);
+
+      --transition:    0.25s ease;
+      --section-py:    96px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.15;
+    }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral);
+      background: var(--coral-light);
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--green-deep);
+      margin-bottom: 18px;
+    }
+
+    .section-lead {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 52px;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 13px 30px;
+      border-radius: var(--radius-full);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-coral {
+      background: var(--coral);
+      color: var(--bark);    /* Gelb braucht dunklen Text */
+    }
+    .btn-coral:hover {
+      background: #D9A800;
+      box-shadow: 0 8px 24px rgba(245, 193, 26, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green-deep);
+      border-color: var(--green-deep);
+    }
+    .btn-outline:hover {
+      background: var(--green-deep);
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(26, 92, 58, 0.3);
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 999;
+      background: rgba(253, 248, 240, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--green-light);
+      transition: box-shadow var(--transition);
+    }
+    .nav.is-scrolled { box-shadow: var(--shadow-md); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      flex-shrink: 0;
+    }
+    .nav-logo img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+    /* Show text logo if img fails to load */
+    .nav-logo-text { color: var(--green-deep); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links li a {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-links li a:hover {
+      background: var(--green-light);
+      color: var(--green-deep);
+    }
+    .nav-links .nav-cta a {
+      background: var(--coral);
+      color: var(--white);
+      padding: 9px 20px;
+    }
+    .nav-links .nav-cta a:hover {
+      background: #D9A800;
+      color: var(--bark);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: var(--green-deep);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.is-open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .hamburger.is-open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      padding-top: 70px;
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Organic blobs */
+    .hero-blob-1 {
+      position: absolute;
+      top: -120px; right: -180px;
+      width: 680px; height: 680px;
+      background: radial-gradient(ellipse, var(--green-light) 0%, transparent 70%);
+      border-radius: 40% 60% 55% 45% / 45% 55% 45% 55%;
+      animation: blob-drift 12s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-blob-2 {
+      position: absolute;
+      bottom: -100px; left: -140px;
+      width: 460px; height: 460px;
+      background: radial-gradient(ellipse, var(--amber-light) 0%, transparent 70%);
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: blob-drift 15s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+    @keyframes blob-drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(24px, -28px) scale(1.03); }
+      66%       { transform: translate(-16px, 16px) scale(0.97); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-copy { max-width: 600px; }
+
+    .hero-copy .section-badge {
+      animation: fade-up 0.55s ease both;
+    }
+
+    .hero-h1 {
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      font-weight: 900;
+      color: var(--green-deep);
+      margin-bottom: 20px;
+      line-height: 1.05;
+      animation: fade-up 0.6s ease 0.1s both;
+    }
+    .hero-h1 em {
+      color: var(--coral);
+      font-style: normal;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 38px;
+      animation: fade-up 0.6s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fade-up 0.6s ease 0.3s both;
+    }
+
+    /* Floating speech card */
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      max-width: 300px;
+      border: 2.5px solid var(--green-deep);
+      box-shadow: 6px 6px 0 var(--green-deep);
+      animation: fade-left 0.7s ease 0.45s both;
+      flex-shrink: 0;
+      position: relative;
+    }
+    /* Tail of speech bubble */
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      left: -20px; top: 50%;
+      transform: translateY(-50%);
+      border: 10px solid transparent;
+      border-right-color: var(--green-deep);
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      left: -15px; top: 50%;
+      transform: translateY(-50%);
+      border: 8px solid transparent;
+      border-right-color: var(--white);
+    }
+
+    .hero-card-icon { font-size: 2.6rem; margin-bottom: 12px; }
+    .hero-card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      margin-bottom: 8px;
+    }
+    .hero-card-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Decorative dots */
+    .hero-dots {
+      position: absolute;
+      top: 30%; right: 320px;
+      display: grid;
+      grid-template-columns: repeat(4, 10px);
+      grid-template-rows: repeat(4, 10px);
+      gap: 10px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .hero-dots span {
+      width: 10px; height: 10px;
+      background: var(--green-deep);
+      border-radius: 50%;
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-left {
+      from { opacity: 0; transform: translateX(32px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ============================================================
+       WAVE DIVIDERS
+    ============================================================ */
+    .wave { overflow: hidden; line-height: 0; display: block; }
+    .wave svg { display: block; width: 100%; }
+
+    /* ============================================================
+       ÜBER MICH
+    ============================================================ */
+    .about {
+      background: var(--green-deep);
+      padding: var(--section-py) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .about::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -60px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      border: 40px solid rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+
+    .about .section-badge { color: var(--amber); background: rgba(245, 166, 35, 0.18); }
+    .about .section-title { color: var(--white); }
+    .about .section-lead { color: rgba(255,255,255,0.72); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-photo-wrap {
+      position: relative;
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 40% 60% 55% 45% / 45% 60% 40% 55%;
+      overflow: hidden;
+      border: 4px solid var(--amber);
+      background: var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    /* Placeholder text if no image */
+    .about-photo-placeholder {
+      font-size: 5rem;
+      opacity: 0.5;
+    }
+
+    /* Floating tag */
+    .about-tag {
+      position: absolute;
+      bottom: -18px; right: -18px;
+      background: var(--amber);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-text p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+    .about-text strong { color: var(--white); }
+
+    blockquote.about-quote {
+      background: rgba(139, 76, 187, 0.14);
+      border-left: 4px solid var(--amber);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 26px 0;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* ============================================================
+       LEISTUNGEN
+    ============================================================ */
+    .leistungen {
+      padding: var(--section-py) 0;
+      background: var(--cream);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      border: 2px solid transparent;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      background: var(--coral);
+    }
+    .card:nth-child(2)::before { background: var(--amber); }
+    .card:nth-child(3)::before { background: var(--green-mid); }
+    .card:nth-child(4)::before { background: var(--coral); }
+    .card:nth-child(5)::before { background: var(--amber); }
+    .card:nth-child(6)::before { background: var(--green-mid); }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--green-light);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       ABLAUF
+    ============================================================ */
+    .ablauf {
+      padding: var(--section-py) 0;
+      background: var(--green-light);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    /* Connector line */
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: calc(12.5% + 16px);
+      right: calc(12.5% + 16px);
+      height: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        var(--green-mid) 0px,
+        var(--green-mid) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .step { text-align: center; }
+
+    .step-num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+    }
+    .step:nth-child(1) .step-num { background: var(--coral);     box-shadow: 0 4px 16px rgba(245,193,26,0.45); color: var(--bark); }
+    .step:nth-child(2) .step-num { background: var(--amber);     box-shadow: 0 4px 16px rgba(139,76,187,0.4);  color: var(--white); }
+    .step:nth-child(3) .step-num { background: var(--green-mid); box-shadow: 0 4px 16px rgba(26,172,173,0.4);  color: var(--white); }
+    .step:nth-child(4) .step-num { background: var(--green-deep);box-shadow: 0 4px 16px rgba(10,82,84,0.4);    color: var(--white); }
+
+    .step h3 {
+      font-size: 1.05rem;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       PRAXIS
+    ============================================================ */
+    .praxis {
+      padding: var(--section-py) 0;
+      background: var(--cream);
+    }
+
+    .praxis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .info-card {
+      display: flex;
+      gap: 16px;
+      background: var(--white);
+      border: 2px solid var(--green-light);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .info-card:hover {
+      border-color: var(--green-mid);
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card-icon {
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .info-card h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .info-card p, .info-card a {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .info-card a { color: var(--coral); font-weight: 600; }
+    .info-card a:hover { text-decoration: underline; }
+
+    .map-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid var(--green-light);
+      height: 340px;
+      box-shadow: var(--shadow-md);
+    }
+    .map-frame iframe {
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ============================================================
+       KONTAKT
+    ============================================================ */
+    .kontakt {
+      padding: var(--section-py) 0;
+      background: var(--green-deep);
+      position: relative;
+      overflow: hidden;
+    }
+    .kontakt::before {
+      content: '';
+      position: absolute;
+      bottom: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(245, 193, 26, 0.08);   /* Gelb-Schimmer */
+      pointer-events: none;
+    }
+    .kontakt::after {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(139, 76, 187, 0.08);   /* Lila-Schimmer */
+      pointer-events: none;
+    }
+
+    .kontakt .section-badge { color: var(--amber); background: rgba(245,166,35,0.18); }
+    .kontakt .section-title { color: var(--white); }
+    .kontakt .section-lead  { color: rgba(255,255,255,0.7); }
+
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kontakt-aside h3 {
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 22px;
+    }
+
+    .k-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .k-item-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .k-item-body { font-size: 0.96rem; color: rgba(255,255,255,0.75); line-height: 1.55; }
+    .k-item-body strong { color: var(--white); display: block; margin-bottom: 2px; }
+    .k-item-body a { color: var(--amber); font-weight: 600; }
+    .k-item-body a:hover { text-decoration: underline; }
+
+    .form-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+    }
+
+    .form-group { margin-bottom: 22px; }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--green-deep);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 17px;
+      border: 2px solid var(--green-light);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color var(--transition), background var(--transition);
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-mid);
+      background: var(--white);
+    }
+    .form-group textarea {
+      min-height: 148px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--coral);
+      color: var(--bark);
+      border: none;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .form-submit:hover {
+      background: #D9A800;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245,193,26,0.45);
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 22px;
+      background: var(--green-light);
+      border-radius: var(--radius-md);
+      color: var(--green-deep);
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .form-success.visible { display: block; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bark);
+      color: rgba(255,255,255,0.65);
+      padding: 52px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr;
+      gap: 52px;
+      margin-bottom: 44px;
+    }
+
+    .footer-brand .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .footer-brand .logo-text img { height: 38px; width: auto; }
+    .footer-brand p { font-size: 0.9rem; line-height: 1.65; }
+
+    footer h4 {
+      font-family: var(--font-display);
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition);
+    }
+    footer ul li a:hover { color: var(--amber); }
+    footer ul li span { font-size: 0.9rem; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-legal a:hover { color: var(--amber); }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal[data-delay="1"] { transition-delay: 0.1s; }
+    .reveal[data-delay="2"] { transition-delay: 0.2s; }
+    .reveal[data-delay="3"] { transition-delay: 0.3s; }
+    .reveal[data-delay="4"] { transition-delay: 0.4s; }
+    .reveal[data-delay="5"] { transition-delay: 0.5s; }
+    .reveal[data-delay="6"] { transition-delay: 0.6s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 48px; }
+    }
+
+    @media (max-width: 860px) {
+      :root { --section-py: 72px; }
+
+      .hero-card { display: none; }
+      .hero-dots { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-h1 { font-size: clamp(2.6rem, 8vw, 4rem); }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-photo-wrap { max-width: 380px; margin: 0 auto; }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid::before { display: none; }
+
+      .praxis-grid { grid-template-columns: 1fr; gap: 40px; }
+      .kontakt-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --section-py: 60px; }
+
+      .hamburger { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        inset: 70px 0 auto 0;
+        background: rgba(253, 248, 240, 0.98);
+        backdrop-filter: blur(14px);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px 24px;
+        border-bottom: 2px solid var(--green-light);
+        gap: 4px;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links li a { padding: 11px 16px; border-radius: var(--radius-sm); }
+      .nav-links .nav-cta { margin-top: 8px; }
+      .nav-links .nav-cta a { text-align: center; }
+
+      .cards-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+
+      .form-box { padding: 24px 20px; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====================================================
+       NAVIGATION
+  ==================================================== -->
+  <nav class="nav" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="#home" class="nav-logo">
+          <!-- Logo-Bild: Bitte logo.jpg in diesen Ordner kopieren -->
+          <img src="logo-plapperling.jpg" alt="Plapperling Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
+          <span class="nav-logo-text" style="display:none">🐦 Plapperling</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#ueber-mich">Über mich</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
+          <li><a href="#praxis">Praxis</a></li>
+          <li class="nav-cta"><a href="#kontakt">Termin anfragen</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ====================================================
+       HERO
+  ==================================================== -->
+  <section class="hero" id="home">
+    <div class="hero-blob-1" aria-hidden="true"></div>
+    <div class="hero-blob-2" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-copy">
+          <span class="section-badge">Logopädie für Kinder · Karlstetten</span>
+          <h1 class="hero-h1">
+            Spielend zur
+            <em>Sprache.</em>
+          </h1>
+          <p class="hero-subtitle">
+            Herzlich willkommen bei Plapperling – der logopädischen Praxis von Daniela Schmotz. Ich begleite Kinder spielerisch und liebevoll auf ihrem Weg zur Sprache.
+          </p>
+          <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-coral">Termin anfragen</a>
+            <a href="#leistungen" class="btn btn-outline">Meine Leistungen</a>
+          </div>
+        </div>
+
+        <!-- Floating speech bubble card (desktop) -->
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-card-icon">🦋</div>
+          <div class="hero-card-title">Jede Stimme ist einzigartig.</div>
+          <div class="hero-card-text">Liebevolle Logopädie in naturnaher Atmosphäre am Waldlehrpfad.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Decorative dots grid -->
+    <div class="hero-dots" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </section>
+
+
+  <!-- Wave: cream → forest green -->
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,36 C240,72 480,0 720,36 C960,72 1200,0 1440,36 L1440,72 L0,72 Z" fill="#0A5254"/>
+    </svg>
+  </div>
+
+
+  <!-- ====================================================
+       ÜBER MICH
+  ==================================================== -->
+  <section class="about" id="ueber-mich">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-photo-wrap reveal">
+          <div class="about-photo">
+            <!-- Foto von Daniela: Bild hier einfügen -->
+            <img src="daniela.jpg" alt="Daniela Schmotz, Logopädin"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="about-photo-placeholder" style="display:none">👩‍⚕️</div>
+          </div>
+          <div class="about-tag">Daniela Schmotz<br><small style="font-weight:500; font-family:var(--font-body);">Logopädin BSc.</small></div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-badge reveal">Über mich</span>
+          <h2 class="section-title reveal">Ich freue mich,<br>Sie kennenzulernen.</h2>
+
+          <p class="reveal">
+            Ich bin Daniela Schmotz, Logopädin mit Herz und Leidenschaft für die Sprach- und Kommunikationsentwicklung von Kindern. In meiner Praxis am Waldlehrpfad – mitten in der Natur – biete ich logopädische Therapie in einer warmen, kindgerechten Atmosphäre an.
+          </p>
+
+          <blockquote class="about-quote reveal">
+            „Spielerisch und mit viel Geduld helfe ich jedem Kind, seine eigene Sprache zu finden."
+          </blockquote>
+
+          <p class="reveal">
+            Mein Ansatz orientiert sich immer an den Stärken und Interessen Ihres Kindes. Denn wenn Therapie Spaß macht, entfaltet sie ihre volle Wirkung.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Wave: forest green → cream -->
+  <div class="wave" style="background: var(--green-deep);" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,36 C240,0 480,72 720,36 C960,0 1200,72 1440,36 L1440,72 L0,72 Z" fill="#FAFAF7"/>
+    </svg>
+  </div>
+
+
+  <!-- ====================================================
+       LEISTUNGEN
+  ==================================================== -->
+  <section class="leistungen" id="leistungen">
+    <div class="container">
+      <span class="section-badge reveal">Was ich behandle</span>
+      <h2 class="section-title reveal">Meine Leistungen</h2>
+      <p class="section-lead reveal">Ich begleite Kinder bei einer Vielzahl von Sprach- und Kommunikationsherausforderungen – liebevoll, geduldig und auf Augenhöhe.</p>
+
+      <div class="cards-grid">
+
+        <div class="card reveal" data-delay="1">
+          <span class="card-icon">🗣️</span>
+          <h3>Sprachentwicklung</h3>
+          <p>Unterstützung bei verzögerter oder gestörter Sprachentwicklung – damit Ihr Kind in seinem eigenen Tempo sprechen lernt.</p>
+        </div>
+
+        <div class="card reveal" data-delay="2">
+          <span class="card-icon">🔤</span>
+          <h3>Aussprache & Artikulation</h3>
+          <p>Gezielte Übungen für eine klare und verständliche Aussprache, individuell angepasst an die Bedürfnisse Ihres Kindes.</p>
+        </div>
+
+        <div class="card reveal" data-delay="3">
+          <span class="card-icon">💬</span>
+          <h3>Redefluss (Stottern)</h3>
+          <p>Einfühlsame Begleitung und Therapie bei Stottern und anderen Redefluss-Störungen für mehr Leichtigkeit im Sprechen.</p>
+        </div>
+
+        <div class="card reveal" data-delay="4">
+          <span class="card-icon">👄</span>
+          <h3>Myofunktionelle Störungen</h3>
+          <p>Behandlung von Auffälligkeiten im Mund- und Schluckbereich, z. B. falsches Schluckmuster oder Zungenpressen.</p>
+        </div>
+
+        <div class="card reveal" data-delay="5">
+          <span class="card-icon">👂</span>
+          <h3>Auditive Wahrnehmung</h3>
+          <p>Förderung der Hörwahrnehmung und Lautunterscheidung als wichtige Grundlage für Sprache und späteres Lesen.</p>
+        </div>
+
+        <div class="card reveal" data-delay="6">
+          <span class="card-icon">🌱</span>
+          <h3>Sprachverständnis</h3>
+          <p>Therapeutische Angebote für Kinder, die Schwierigkeiten haben, gesprochene Sprache zu verstehen und zu verarbeiten.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Wave: cream → mint -->
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C360,60 1080,0 1440,40 L1440,60 L0,60 Z" fill="#D6F0F0"/>
+    </svg>
+  </div>
+
+
+  <!-- ====================================================
+       ABLAUF
+  ==================================================== -->
+  <section class="ablauf" id="ablauf">
+    <div class="container">
+      <span class="section-badge reveal">Wie es funktioniert</span>
+      <h2 class="section-title reveal">So läuft es ab</h2>
+      <p class="section-lead reveal">Von der ersten Kontaktaufnahme bis zur Therapie begleite ich Sie und Ihr Kind Schritt für Schritt.</p>
+
+      <div class="steps-grid">
+
+        <div class="step reveal" data-delay="1">
+          <div class="step-num">1</div>
+          <h3>Erstkontakt</h3>
+          <p>Sie nehmen per Formular oder E-Mail Kontakt auf und schildern kurz Ihre Situation und die Ihres Kindes.</p>
+        </div>
+
+        <div class="step reveal" data-delay="2">
+          <div class="step-num">2</div>
+          <h3>Erstgespräch</h3>
+          <p>Wir lernen uns kennen. Ich erfahre mehr über Ihr Kind, seine Entwicklung und was Sie beschäftigt.</p>
+        </div>
+
+        <div class="step reveal" data-delay="3">
+          <div class="step-num">3</div>
+          <h3>Diagnostik</h3>
+          <p>Durch spielerische Beobachtungen und gezielte Tests erhalte ich ein genaues Bild vom Sprach- und Kommunikationsstand Ihres Kindes.</p>
+        </div>
+
+        <div class="step reveal" data-delay="4">
+          <div class="step-num">4</div>
+          <h3>Therapie</h3>
+          <p>Individuell geplante Therapieeinheiten – immer orientiert an den Stärken und Interessen Ihres Kindes.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Wave: mint → cream -->
+  <div class="wave" style="background: var(--green-light);" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C480,0 960,60 1440,20 L1440,60 L0,60 Z" fill="#FAFAF7"/>
+    </svg>
+  </div>
+
+
+  <!-- ====================================================
+       PRAXIS
+  ==================================================== -->
+  <section class="praxis" id="praxis">
+    <div class="container">
+      <span class="section-badge reveal">Wo Sie mich finden</span>
+      <h2 class="section-title reveal">Die Praxis</h2>
+
+      <div class="praxis-grid">
+
+        <div>
+          <div class="info-card reveal">
+            <span class="info-card-icon">📍</span>
+            <div>
+              <h4>Adresse</h4>
+              <p>
+                <strong>Praxis am Waldlehrpfad</strong><br>
+                Wachaustraße 62<br>
+                3121 Karlstetten
+              </p>
+            </div>
+          </div>
+
+          <div class="info-card reveal" data-delay="1">
+            <span class="info-card-icon">✉️</span>
+            <div>
+              <h4>E-Mail</h4>
+              <p><a href="mailto:plapperling@gmail.com">plapperling@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="info-card reveal" data-delay="2">
+            <span class="info-card-icon">🌳</span>
+            <div>
+              <h4>Lage</h4>
+              <p>Die Praxis liegt direkt am Waldlehrpfad – in einer ruhigen, naturnahen Umgebung, die Kinder sofort zum Wohlfühlen einlädt.</p>
+            </div>
+          </div>
+
+          <div class="info-card reveal" data-delay="3">
+            <span class="info-card-icon">👶</span>
+            <div>
+              <h4>Spezialisierung</h4>
+              <p>Meine Praxis ist ausschließlich auf Logopädie für <strong>Kinder</strong> spezialisiert.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame reveal">
+          <iframe
+            src="https://maps.google.com/maps?q=Wachaustra%C3%9Fe+62%2C+3121+Karlstetten%2C+%C3%96sterreich&output=embed&hl=de&z=15"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Standort Plapperling – Praxis am Waldlehrpfad">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Wave: cream → forest green -->
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,36 C360,0 1080,72 1440,36 L1440,72 L0,72 Z" fill="#0A5254"/>
+    </svg>
+  </div>
+
+
+  <!-- ====================================================
+       KONTAKT
+  ==================================================== -->
+  <section class="kontakt" id="kontakt">
+    <div class="container">
+      <span class="section-badge">Kontakt aufnehmen</span>
+      <h2 class="section-title">Termin anfragen</h2>
+      <p class="section-lead">Ich freue mich auf Ihre Nachricht! Beschreiben Sie kurz Ihre Situation und ich melde mich so bald wie möglich bei Ihnen.</p>
+
+      <div class="kontakt-grid">
+
+        <div class="kontakt-aside reveal">
+          <h3>So erreichen Sie mich</h3>
+
+          <div class="k-item">
+            <span class="k-item-icon">✉️</span>
+            <div class="k-item-body">
+              <strong>E-Mail</strong>
+              <a href="mailto:plapperling@gmail.com">plapperling@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="k-item">
+            <span class="k-item-icon">📍</span>
+            <div class="k-item-body">
+              <strong>Praxis</strong>
+              Praxis am Waldlehrpfad<br>
+              Wachaustraße 62<br>
+              3121 Karlstetten
+            </div>
+          </div>
+
+          <div class="k-item">
+            <span class="k-item-icon">👶</span>
+            <div class="k-item-body">
+              <strong>Für Kinder</strong>
+              Meine logopädische Praxis ist ausschließlich auf die Therapie von Kindern spezialisiert.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box reveal" data-delay="2">
+          <!--
+            KONTAKTFORMULAR – E-Mail-Versand
+            ─────────────────────────────────
+            Für den automatischen E-Mail-Versand an plapperling@gmail.com
+            empfehle ich Formspree (kostenlos, kein Server nötig):
+
+            1. Konto auf formspree.io erstellen
+            2. Neues Formular anlegen (E-Mail: plapperling@gmail.com)
+            3. Die erhaltene Form-ID unten einsetzen:
+               action="https://formspree.io/f/IHRE_FORM_ID"
+
+            Solange keine Formspree-ID eingetragen ist, öffnet
+            das Formular automatisch das E-Mail-Programm.
+          -->
+          <form
+            id="contactForm"
+            action="https://formspree.io/f/IHRE_FORM_ID"
+            method="POST"
+            novalidate>
+
+            <input type="hidden" name="_subject" value="Neue Anfrage – Plapperling">
+            <input type="hidden" name="_language" value="de">
+
+            <div class="form-group">
+              <label for="name">Ihr Name *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Vor- und Nachname"
+                required
+                autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="beschreibung">Ihre Situation *</label>
+              <textarea
+                id="beschreibung"
+                name="beschreibung"
+                placeholder="Bitte beschreiben Sie kurz, mit was Ihr Kind Unterstützung benötigt – z. B. Alter, aufgefallene Schwierigkeiten, bisherige Diagnosen oder Ihre Fragen."
+                required></textarea>
+              <p class="form-note">* Pflichtfelder. Ihre Angaben werden vertraulich behandelt.</p>
+            </div>
+
+            <button type="submit" class="form-submit">
+              Nachricht absenden ✉️
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            ✅ Vielen Dank! Ich melde mich so bald wie möglich bei Ihnen.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       FOOTER
+  ==================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="logo-text">
+            <img src="logo-plapperling.jpg" alt="Plapperling"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'">
+            <span style="display:none">🐦 Plapperling</span>
+          </div>
+          <p>
+            Logopädische Praxis für Kinder<br>
+            Daniela Schmotz<br>
+            Karlstetten, Niederösterreich
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#ueber-mich">Über mich</a></li>
+            <li><a href="#leistungen">Leistungen</a></li>
+            <li><a href="#ablauf">Ablauf</a></li>
+            <li><a href="#praxis">Praxis</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kontakt</h4>
+          <ul>
+            <li><span>Praxis am Waldlehrpfad</span></li>
+            <li><span>Wachaustraße 62</span></li>
+            <li><span>3121 Karlstetten</span></li>
+            <li><a href="mailto:plapperling@gmail.com">plapperling@gmail.com</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Plapperling – Daniela Schmotz</span>
+        <div class="footer-legal">
+          <a href="#impressum">Impressum</a>
+          <a href="#datenschutz">Datenschutz</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ====================================================
+       JAVASCRIPT
+  ==================================================== -->
+  <script>
+    // ── Hamburger Menu ──────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('is-open');
+      hamburger.classList.toggle('is-open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        hamburger.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── Navbar scroll effect ────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('is-scrolled', window.scrollY > 16);
+    }, { passive: true });
+
+    // ── Scroll Reveal ───────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Contact Form ────────────────────────────────────────
+    const form       = document.getElementById('contactForm');
+    const successMsg = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Fallback: If Formspree not configured, use mailto
+      if (form.action.includes('IHRE_FORM_ID')) {
+        const name  = form.querySelector('#name').value.trim();
+        const desc  = form.querySelector('#beschreibung').value.trim();
+        const subj  = encodeURIComponent('Anfrage – Plapperling');
+        const body  = encodeURIComponent(`Name: ${name}\n\nSituation:\n${desc}`);
+        window.location.href = `mailto:plapperling@gmail.com?subject=${subj}&body=${body}`;
+        return;
+      }
+
+      // Formspree AJAX submission
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Wird gesendet…';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method:  'POST',
+          body:    new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          successMsg.classList.add('visible');
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        alert('Beim Senden ist ein Fehler aufgetreten. Bitte schreiben Sie direkt an plapperling@gmail.com');
+        btn.textContent = 'Nachricht absenden ✉️';
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
